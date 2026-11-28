@@ -1,0 +1,17 @@
+export const apiRoutes = {
+  health: '/v1/health',
+  status: '/v1/status',
+  settings: '/v1/settings',
+  recordings: '/v1/recordings',
+  recordingMarkers: '/v1/recordings/:id/markers',
+  clips: '/v1/clips',
+  mark: '/v1/rec/mark',
+  stop: '/v1/rec/stop',
+  manifest: '/v1/playback/manifest.mpd',
+  init: '/v1/playback/init.mp4',
+  segmentId: '/v1/playback/segment/:id',
+  audioInit: '/v1/playback/audio/init.mp4',
+  audioSegmentId: '/v1/playback/audio/segment/:id',
+  playbackStatus: '/v1/playback/status',
+  clip: '/v1/playback/clip',
+} as const;

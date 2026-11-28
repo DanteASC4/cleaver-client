@@ -1,0 +1,102 @@
+name: Build and release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    environment: release
+    steps:
+      # Keep the same sibling layout expected by scripts/build-core-sidecar.ts.
+      - name: Check out client
+        uses: actions/checkout@v4
+        with:
+          path: cleaver/cleaver-client
+
+      - name: Check out core
+        uses: actions/checkout@v4
+        with:
+          repository: danteasc4/cleaver-core
+          ref: ${{ vars.CLEAVER_CORE_REF || 'main' }}
+          # The workflow's GITHUB_TOKEN is enough once cleaver-core is public.
+          token: ${{ secrets.CLEAVER_CORE_READ_TOKEN || github.token }}
+          path: cleaver/cleaver-core
+
+      - name: Check release tag matches app version
+        if: github.event_name == 'push'
+        shell: pwsh
+        working-directory: cleaver/cleaver-client
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $appVersion = (Get-Content 'src-tauri/tauri.conf.json' -Raw | ConvertFrom-Json).version
+          if ($env:RELEASE_TAG -ne "v$appVersion") {
+            throw "Tag '$env:RELEASE_TAG' does not match app version v$appVersion."
+          }
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            cleaver/cleaver-core
+            cleaver/cleaver-client/src-tauri
+
+      - name: Install frontend dependencies
+        working-directory: cleaver/cleaver-client
+        run: deno install --frozen-lockfile --package-json
+
+      - name: Check frontend
+        working-directory: cleaver/cleaver-client
+        run: deno task check
+
+      - name: Build installers and draft release
+        if: github.event_name == 'push'
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: cleaver/cleaver-client
+          tauriScript: deno task tauri
+          args: --bundles nsis
+          tagName: ${{ github.ref_name }}
+          releaseName: Cleaver ${{ github.ref_name }}
+          releaseBody: Download the Windows installer from the release assets.
+          releaseDraft: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true
+
+      # Manual runs build the installer as a workflow artifact without releasing it.
+      - name: Build installer for a manual run
+        if: github.event_name == 'workflow_dispatch'
+        uses: tauri-apps/tauri-action@v1
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: cleaver/cleaver-client
+          tauriScript: deno task tauri
+          args: --bundles nsis
+          uploadWorkflowArtifacts: true

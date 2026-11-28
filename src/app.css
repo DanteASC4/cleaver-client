@@ -1,0 +1,296 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'm6x11plus';
+  src: url('/fonts/m6x11plus.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+  --webkit-font-smoothing: none;
+  --moz-osx-font-smoothing: none;
+  font-smooth: never;
+}
+
+@font-face {
+  font-family: 'Monaspace Neon';
+  src: url('/fonts/Monaspace Neon Var.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: 'BigBlueTermPlus Nerd Font Propo';
+  src: url('/fonts/BigBlueTermPlusNerdFontPropo-Regular.ttf') format('truetype');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  --webkit-font-smoothing: none;
+  --moz-osx-font-smoothing: none;
+  font-smooth: never;
+}
+
+:root {
+  --dark-amt: 0.2;
+  --darker-amt: 0.4;
+}
+
+@theme {
+  --color-primary: oklch(0.6618 0.1949 303);
+  --color-primary-dark: oklch(
+    from var(--color-primary) calc(l - var(--dark-amt)) c h
+  );
+  --color-primary-darker: oklch(
+    from var(--color-primary) calc(l - var(--darker-amt)) c h
+  );
+
+  --color-secondary: oklch(0.8819 0.1201 183.38);
+  --color-secondary-dark: oklch(
+    from var(--color-secondary) calc(l - var(--dark-amt)) c h
+  );
+  --color-secondary-darker: oklch(
+    from var(--color-secondary) calc(l - var(--darker-amt)) c h
+  );
+
+  --color-accent: oklch(0.7574 0.1249 43.75);
+  --color-accent-dark: oklch(
+    from var(--color-accent) calc(l - var(--dark-amt)) c h
+  );
+  --color-accent-dark: oklch(
+    from var(--color-accent) calc(l - var(--darker-amt)) c h
+  );
+
+  --color-neutral: oklch(0.2685 0.028 303);
+  --color-neutral-fg: oklch(0.8798 0.028 303);
+
+  --color-txt-main: oklch(1 0 0);
+  --font-sans: 'Monaspace Neon';
+
+  --color-error: oklch(0.5801 0.2092 27.24);
+  --color-error-dark: oklch(
+    from var(--color-error) calc(l - var(--dark-amt)) c h
+  );
+  --color-error-darker: oklch(
+    from var(--color-error) calc(l - var(--darker-amt)) c h
+  );
+
+  --color-success: oklch(0.6365 0.2092 142.61);
+  --color-success-dark: oklch(
+    from var(--color-success) calc(l - var(--dark-amt)) c h
+  );
+  --color-success-darker: oklch(
+    from var(--color-success) calc(l - var(--darker-amt)) c h
+  );
+
+  --color-warn: oklch(0.9133 0.1949 106.95);
+  --color-warn-dark: oklch(
+    from var(--color-warn) calc(l - var(--dark-amt)) c h
+  );
+  --color-warn-darker: oklch(
+    from var(--color-warn) calc(l - var(--darker-amt)) c h
+  );
+
+  --color-info: oklch(0.6333 0.1949 253.06);
+  --color-info-dark: oklch(
+    from var(--color-info) calc(l - var(--dark-amt)) c h
+  );
+  --color-info-darker: oklch(
+    from var(--color-info) calc(l - var(--darker-amt)) c h
+  );
+}
+
+@keyframes goo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes goo-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes blur-in {
+  from {
+    filter: blur(10px);
+  }
+  to {
+    filter: blur(0px);
+  }
+}
+@keyframes blur-out {
+  from {
+    filter: blur(0px);
+  }
+  to {
+    filter: blur(10px);
+  }
+}
+
+:root {
+  --m6: 'm6x11plus';
+  --m6-base: 18px;
+  --bt: 'BigBlueTermPlus Nerd Font Propo';
+  --bt-base: 12px;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  min-width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+.m6x11 {
+  font-family: var(--m6);
+  font-size: var(--m6-base);
+}
+.m6x11-md {
+  font-family: var(--m6);
+  font-size: calc(var(--m6-base) * 2);
+}
+.m6x11-lg {
+  font-family: var(--m6);
+  font-size: calc(var(--m6-base) * 3);
+}
+.m6x11-xl {
+  font-family: var(--m6);
+  font-size: calc(var(--m6-base) * 4);
+}
+
+.bt {
+  font-family: var(--bt);
+  font-size: var(--bt-base);
+}
+.bt-md {
+  font-family: var(--bt);
+  font-size: calc(var(--bt-base) * 2);
+}
+.bt-lg {
+  font-family: var(--bt);
+  font-size: calc(var(--bt-base) * 3);
+}
+.bt-xl {
+  font-family: var(--bt);
+  font-size: calc(var(--bt-base) * 4);
+}
+
+.nav-border {
+  border-width: 0 0 32px 0;
+  border-image-source: url('/img/dither_bottom.png');
+  border-image-slice: 0 0 16 0;
+  border-image-repeat: repeat;
+  border-image-outset: 0 0 16px 0;
+  image-rendering: pixelated;
+}
+
+.goo-showing {
+  animation:
+    goo-in 150ms linear forwards,
+    blur-in 400ms linear forwards;
+}
+.goo-hiding {
+  animation:
+    goo-out 400ms linear forwards,
+    blur-out 150ms linear 300ms forwards;
+}
+
+@property --card {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.deck {
+  display: grid;
+  padding: 0.5rem;
+  & > * {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    z-index: calc(-1 * var(--card));
+    transform: translate(calc(var(--card) * 5px), calc(var(--card) * 10px));
+  }
+}
+
+.turbfilter {
+  filter: url(#filter-turb);
+}
+
+.pixelatefilter {
+  filter: url(#pixelate);
+}
+
+.pixelatelessfilter {
+  filter: url(#pixelate-less);
+}
+
+.pixelatefilter,
+.pixelatelessfilter {
+  & > svg,
+  img {
+    image-rendering: crisp-edges;
+  }
+}
+
+kbd {
+  @apply bg-stone-600 inline-flex items-center gap-0.5 px-2 py-1.5 justify-center border border-accent whitespace-nowrap;
+}
+
+@utility pix-border {
+  @apply relative z-1 font-bold;
+
+  &.pix-border-primary {
+    --border-image: var(--border-image-primary);
+    color: contrast-color(var(--color-primary));
+  }
+
+  &.pix-border-secondary {
+    --border-image: var(--border-image-secondary);
+    color: contrast-color(var(--color-secondary));
+  }
+
+  &.pix-border-accent {
+    --border-image: var(--border-image-accent);
+    color: contrast-color(var(--color-accent));
+    /* &::before { */
+    /*   filter: brightness(0.65) contrast(1.1); */
+    /* } */
+  }
+
+  &.pix-border-error {
+    --border-image: var(--border-image-error);
+    color: contrast-color(var(--color-error));
+  }
+  &.pix-border-success {
+    --border-image: var(--border-image-success);
+    color: contrast-color(var(--color-success));
+  }
+  &.pix-border-warn {
+    --border-image: var(--border-image-warn);
+    color: contrast-color(var(--color-warn));
+  }
+  &.pix-border-info {
+    --border-image: var(--border-image-info);
+    color: contrast-color(var(--color-info));
+  }
+
+  &::before {
+    @apply absolute inset-0 -z-1;
+    content: '';
+
+    border-image-source: var(--border-image, url('/img/pixel_border_dark.png'));
+    border-width: 16px;
+    border-image-slice: 15 fill;
+    border-image-width: 32px;
+    border-image-repeat: stretch;
+    image-rendering: pixelated;
+  }
+}
