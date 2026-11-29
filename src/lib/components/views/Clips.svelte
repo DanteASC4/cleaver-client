@@ -3,9 +3,9 @@
   import { areq } from '#r/client.ts';
   import { Format } from '@ark-ui/svelte/format';
   import { clipDeleteReq, clipRenameReq, getClipsReq } from '#r/reqs.ts';
-  import { onMount } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
+  import { join, localDataDir, sep } from '@tauri-apps/api/path';
   import { convertFileSrc } from '@tauri-apps/api/core';
-  // import type { Attachment } from 'svelte/attachments';
   import { createLayout } from 'animejs';
   import { fly } from 'svelte/transition';
   import { sineInOut } from 'svelte/easing';
@@ -19,6 +19,7 @@
   import Button from '../ui/Button.svelte';
   import TextInput from '../ui/TextInput.svelte';
   import { toaster } from '#lib/toaster.svelte.ts';
+  import { inView } from '#u/inview.ts';
 
   //! TODO move to types file
   type ClipsViewAction = 'rename' | 'delete';
@@ -36,6 +37,11 @@
   let actionClip = $state<null | ClipPayload>(null);
   let triggeredBy = $state<string | null>('');
   let clipNewName = $state('');
+
+  let previewRoot = $state<null | string>(null);
+  let hoverId = $state<null | string>(null);
+  let hoverFrame = $state(1);
+  let hoverTimer: undefined | ReturnType<typeof setInterval>;
 
   const openActionDialog = (act: ClipsViewAction, tClip: string) => {
     const target = clipMap.has(tClip);
@@ -162,6 +168,36 @@
     active = null;
   }
 
+  async function resolvePreviewRoot() {
+    previewRoot = await join(
+      await localDataDir(),
+      'cleaver',
+      'clip-thumbnails',
+    );
+  }
+
+  function previewSrc(clip: ClipPayload, frame: number) {
+    if (previewRoot === null) return undefined;
+    return convertFileSrc(
+      `${previewRoot}${sep()}${clip.id}${sep()}${frame}.webp`,
+    );
+  }
+
+  function startPreview(clip: ClipPayload) {
+    stopPreview();
+    if (clip.preview_thumbnail_count < 2) return;
+    hoverId = clip.id;
+    hoverTimer = setInterval(() => {
+      hoverFrame = (hoverFrame % clip.preview_thumbnail_count) + 1;
+    }, 500);
+  }
+
+  function stopPreview() {
+    clearInterval(hoverTimer);
+    hoverId = null;
+    hoverFrame = 1;
+  }
+
   function layoutHandler(container: HTMLDivElement) {
     layout = createLayout(container, {
       leaveTo: {
@@ -182,7 +218,10 @@
 
   onMount(() => {
     showClips();
+    resolvePreviewRoot();
   });
+
+  onDestroy(stopPreview);
 </script>
 
 <div
@@ -207,19 +246,45 @@
     <div
       class="h-full w-[90%] inline-flex flex-row flex-wrap @container justify-around items-center"
     >
-      {#each clips as clip, i (i)}
+      {#each clips as clip (clip.id)}
         <div
           class="clip-thumbnail relative w-[30cqw] my-1"
           transition:fly={{ y: -20, duration: 250 }}
           id={clip.id}
         >
-          <!-- svelte-ignore a11y_media_has_caption -->
-          <video
+          <button
+            type="button"
+            class="block w-full"
             onclick={() => choose(clip)}
-            class="aspect-video size-full p-2"
-            src={convertFileSrc(clip.path)}
+            onpointerenter={() => startPreview(clip)}
+            onpointerleave={stopPreview}
           >
-          </video>
+            {#if clip.preview_thumbnail_count > 0}
+              <img
+                src={previewSrc(clip, hoverId === clip.id ? hoverFrame : 1)}
+                alt=""
+                class="aspect-video size-full p-2 object-cover"
+              />
+            {:else}
+              <!-- src={convertFileSrc(clip.path)} -->
+              <video
+                {@attach inView({
+                  onEnter: (e) => {
+                    if (e instanceof HTMLVideoElement) {
+                      e.src = convertFileSrc(clip.path);
+                    }
+                  },
+                  onExit: (e) => {
+                    if (e instanceof HTMLVideoElement) {
+                      e.src = '';
+                    }
+                  },
+                })}
+                class="aspect-video size-full p-2"
+              >
+              </video>
+            {/if}
+          </button>
           <Menu.Trigger
             value={clip.id}
             class="top-2 -right-2 text-accent absolute select-none"

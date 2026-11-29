@@ -170,6 +170,7 @@ export const ClipSchema = v.object({
   path: v.string(),
   created_at_ms: v.number(),
   status: v.string(),
+  preview_thumbnail_count: v.number(),
 });
 
 export const PastClipsSchema = v.array(ClipSchema);
