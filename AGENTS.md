@@ -35,6 +35,7 @@ Run everything through Deno (Deno 2.x is the task runner; CI also sets up Node L
 - LF line endings (`.editorconfig`, `.gitattributes`); avoid bulk line-ending conversion.
 - Prettier: single quotes + `prettier-plugin-svelte`.
 - Public env vars must be declared in `src/env.ts` (`defineEnvVars`) and read from `$app/env/public`; `.env` itself is local and gitignored, with no `.env.example`.
+- `tauri dev` doesn't apply the production CSP in `tauri.conf.json`. Test image and asset loading in a production build before a release.
 
 ## Release
 
