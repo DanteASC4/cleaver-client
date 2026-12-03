@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "cleaver",
   "mainBinaryName": "cleaver",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "identifier": "com.zexov.cleaver",
   "build": {
     "beforeDevCommand": "deno run -A scripts/build-core-sidecar.ts && deno task dev",
