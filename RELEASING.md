@@ -1,4 +1,4 @@
-# Releasing Cleaver Client
+# Releasing Cleaver
 
 ## One-time GitHub setup
 
@@ -65,7 +65,7 @@ To test updates without publishing anything, point the app at a local feed.
      "platforms": {
        "windows-x86_64": {
          "signature": "<contents of the .sig file>",
-         "url": "http://localhost:8000/cleaver-client_0.1.1_x64-setup.exe"
+         "url": "http://localhost:8000/cleaver_0.1.1_x64-setup.exe"
        }
      }
    }

@@ -1,8 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "cleaver-client",
+  "productName": "cleaver",
+  "mainBinaryName": "cleaver",
   "version": "0.1.1",
-  "identifier": "com.zexov.cleaver-client",
+  "identifier": "com.zexov.cleaver",
   "build": {
     "beforeDevCommand": "deno run -A scripts/build-core-sidecar.ts && deno task dev",
     "devUrl": "http://localhost:1420",

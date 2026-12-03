@@ -1,4 +1,4 @@
-# Cleaver Client
+# Cleaver
 
 Tauri 2 + SvelteKit 5 desktop app (SSR disabled, static SPA fallback) for recording and clipping gameplay. Recording, playback, and export logic lives in a separate Rust sidecar, `cleaver-core`.
 

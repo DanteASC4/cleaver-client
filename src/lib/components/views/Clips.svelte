@@ -171,7 +171,7 @@
   async function resolvePreviewRoot() {
     previewRoot = await join(
       await localDataDir(),
-      'cleaver',
+      'cleaver-data',
       'clip-thumbnails',
     );
   }
