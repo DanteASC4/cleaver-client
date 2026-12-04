@@ -20,7 +20,7 @@
   value={[v as string]}
   onValueChange={(e) => (v = e.value[0] as Item['value'])}
 >
-  <Listbox.Label class="m6x11 underline underline-offset-2 decoration-primary">
+  <Listbox.Label class="m6x11">
     {label}
   </Listbox.Label>
   <Listbox.Content

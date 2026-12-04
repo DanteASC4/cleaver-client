@@ -35,10 +35,7 @@
   const updateValFn = $derived(customUpdateV ? customUpdateV : defaultUpdateV);
 
   const updateV = (ns: string) => {
-    console.log('ns', ns);
     const n = parseFloat(ns);
-    console.log('n', n);
-    console.log('fn', updateValFn);
     if (isNumber(n)) v = updateValFn(n);
   };
 
@@ -55,9 +52,7 @@
   onValueChange={(e) => debUpdateV(e.value)}
   class="flex flex-col max-w-72 w-full"
 >
-  <NumberInput.Label
-    class="m6x11 underline underline-offset-2 decoration-primary"
-  >
+  <NumberInput.Label class="m6x11">
     {label}
   </NumberInput.Label>
   <NumberInput.Control class="relative isolate">

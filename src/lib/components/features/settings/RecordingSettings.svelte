@@ -123,9 +123,39 @@
     onclick={applySettings}
   >
     {applying ? 'Applying…' : needsSaving ? 'Save & Apply' : 'No changes'}
-    <!-- {applying ? 'Applying…' : 'Save & Apply'} -->
   </Button>
   <div class="flex justify-center py-4"></div>
+  <SettingsRow
+    sName="Recording Duration"
+    sDesc="Duration for the background recording. When reached the tail end of the recording will be dropped in favor of new footage."
+  >
+    <NumInput
+      bind:v={recordDur}
+      label="In minutes - default: 30min"
+      step={1}
+      min={10}
+      max={450}
+      quickChoices={quickChoicesForRecordDuration}
+      defaultV={recordDur / 60}
+      customUpdateV={(n) => n * 60}
+    />
+  </SettingsRow>
+  <br />
+  <SettingsRow
+    sName="Clip Duration"
+    sDesc="Duration for clips when using the clip hotkey"
+  >
+    <NumInput
+      bind:v={clipDur}
+      label="In seconds - default: 60s"
+      step={1}
+      min={10}
+      max={600}
+      defaultV={clipDur}
+      quickChoices={quickChoicesForClipDuration}
+    />
+  </SettingsRow>
+  <HDivider />
   <SettingsRow
     sName="Video Encoder"
     sDesc="Hardware encoders require compatible hardware and FFmpeg support."
@@ -158,35 +188,5 @@
       opts={frameRateOptionsList}
     />
   </SettingsRow>
-  <HDivider />
-  <SettingsRow
-    sName="Recording Duration"
-    sDesc="Duration for the background recording. When reached the tail end of the recording will be dropped in favor of new footage."
-  >
-    <NumInput
-      bind:v={recordDur}
-      label="In minutes - default: 30min"
-      step={1}
-      min={10}
-      max={450}
-      quickChoices={quickChoicesForRecordDuration}
-      defaultV={recordDur / 60}
-      customUpdateV={(n) => n * 60}
-    />
-  </SettingsRow>
   <br />
-  <SettingsRow
-    sName="Clip Duration"
-    sDesc="Duration for clips when using the clip hotkey"
-  >
-    <NumInput
-      bind:v={clipDur}
-      label="In seconds - default: 60s"
-      step={1}
-      min={10}
-      max={600}
-      defaultV={clipDur}
-      quickChoices={quickChoicesForClipDuration}
-    />
-  </SettingsRow>
 </SettingsWrapper>

@@ -20,19 +20,6 @@ export const toaster = $state<ToasterState>({
     return { id, now, remover };
   },
   toast(title, { body, lifetime = 3000, actions }) {
-    // const id = Math.random().toString(36).substring(2);
-    // const now = performance.now();
-    // // Later maybe bind things?
-    // // TODO: Hover to pause timer
-    // const remover = setTimeout(() => {
-    //   const target = this.slices.findIndex((t) => t.id === id);
-    //   if (target === -1) {
-    //     console.warn('Orphaned toast!');
-    //     console.log(this);
-    //   } else {
-    //     this.slices.splice(target, 1);
-    //   }
-    // }, lifetime);
     const { id, now, remover } = this.init(lifetime);
     this.slices.set(id, {
       id,

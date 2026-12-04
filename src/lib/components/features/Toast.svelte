@@ -39,7 +39,6 @@
     ? 'z-100'
     : ''}"
 >
-  <PixelateFilter id="toast-pixelate" />
   {#each toaster.slices.entries() as [_id, slice], i (i)}
     <div
       class={[

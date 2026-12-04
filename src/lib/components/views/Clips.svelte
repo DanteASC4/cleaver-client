@@ -328,7 +328,7 @@
             X
           </Dialog.CloseTrigger>
           <Dialog.Description class={warnDialog.desc()}>
-            Are you sure? This action is <i>iireversible!</i>
+            Are you sure? This action is <i>ireversible!</i>
           </Dialog.Description>
           <div
             class="w-full space-x-1 flex flex-row items-center justify-evenly *:w-[stretch] py-2"

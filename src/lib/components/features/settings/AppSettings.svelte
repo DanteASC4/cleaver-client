@@ -23,6 +23,8 @@
 </script>
 
 <SettingsWrapper class="gap-y-2 py-4">
+  <UpdateSettings />
+  <br />
   {#each bindings as [action, shortcut], i (i)}
     <SettingsRow sDesc="Global Shortcut or Hotkey for clipping">
       {#snippet sName()}
@@ -39,5 +41,4 @@
       />
     </SettingsRow>
   {/each}
-  <UpdateSettings />
 </SettingsWrapper>
