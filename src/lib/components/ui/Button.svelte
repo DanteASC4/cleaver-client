@@ -4,7 +4,7 @@
   import { tv, type ClassValue, type VariantProps } from 'tailwind-variants';
 
   const button = tv({
-    base: 'py-2 h-fit inline-flex cursor-pointer items-center justify-center active:scale-0.95 transition-transform hover:scale-110 disabled:grayscale disabled:cursor-not-allowed',
+    base: 'py-2 h-fit inline-flex cursor-pointer items-center justify-center transition-transform hover:scale-110 active:scale-95 disabled:grayscale disabled:cursor-not-allowed',
     variants: {
       color: {
         primary: 'pix-border pix-border-primary',
@@ -50,35 +50,3 @@
 <button class={buttonClasses} {...props}>
   {@render children?.()}
 </button>
-
-<!-- <style>
-  .btn {
-    position: relative;
-    &::after {
-      content: '';
-      position: absolute;
-      display: block;
-      width: 0;
-      z-index: 1;
-      border-style: solid;
-      border-color: transparent #fff;
-      border-width: 6px 0px 6px 18px;
-      top: 50%;
-      right: -18px;
-      margin-top: -6px;
-    }
-    &::before {
-      content: '';
-      position: absolute;
-      display: block;
-      width: 0;
-      z-index: 1;
-      border-style: solid;
-      border-color: transparent #fff;
-      border-width: 6px 18px 6px 0px;
-      top: 50%;
-      left: -18px;
-      margin-top: -6px;
-    }
-  }
-</style> -->
