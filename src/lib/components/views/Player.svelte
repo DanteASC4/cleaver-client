@@ -376,10 +376,8 @@
     if (!pWindow || !canExportTrim) return;
 
     if (demoMode) {
-      toaster.toast({
-        title: 'Player demo mode',
+      toaster.info('Player demo mode', {
         body: 'Clip export is disabled in the simulated player.',
-        level: 'info',
       });
       return;
     }
@@ -395,18 +393,14 @@
     try {
       const result = await areq(clipReq, { body: payload });
       if (result.isErr()) {
-        toaster.toast({
-          title: 'Could not export clip',
+        toaster.error('Could not export clip', {
           body: result.error.message,
-          level: 'error',
         });
         return;
       }
 
-      toaster.toast({
-        title: 'Clip exported',
+      toaster.success('Clip exported', {
         body: `${result.value.title} is ready in the Clips view.`,
-        level: 'success',
       });
       trimming = false;
     } finally {

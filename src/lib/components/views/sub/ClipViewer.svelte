@@ -213,18 +213,14 @@
       });
 
       if (result.isErr()) {
-        toaster.toast({
-          title: 'Could not copy clip',
+        toaster.error('Could not copy clip', {
           body: result.error.message,
-          level: 'error',
         });
         return;
       }
 
-      toaster.toast({
-        title: 'Clip copied',
+      toaster.success('Clip copied', {
         body: 'Paste the video file into another app.',
-        level: 'success',
       });
     } finally {
       copying = false;
@@ -242,10 +238,8 @@
       trimStart < 0 ||
       trimDuration <= 0
     ) {
-      toaster.toast({
-        title: 'Invalid trim range',
+      toaster.error('Invalid trim range', {
         body: 'Choose an end time after the start time.',
-        level: 'error',
       });
       return;
     }
@@ -269,10 +263,8 @@
       });
 
       if (result.isErr()) {
-        toaster.toast({
-          title: 'Could not trim clip',
+        toaster.error('Could not trim clip', {
           body: result.error.message,
-          level: 'error',
         });
         return;
       }
@@ -282,10 +274,8 @@
       end = 0;
       vidDuration = 0;
       trimming = false;
-      toaster.toast({
-        title: 'Clip trimmed',
+      toaster.success('Clip trimmed', {
         body: 'The original clip was replaced with the trimmed version.',
-        level: 'success',
       });
     } finally {
       videoMounted = true;

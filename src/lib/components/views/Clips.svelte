@@ -70,9 +70,7 @@
   async function renameClip() {
     if (!actionClip) {
       // ? This should be almost impossible
-      toaster.toast({
-        level: 'warning',
-        title: 'Unable to rename clip',
+      toaster.warn('Unable to rename clip', {
         body: 'Tried to rename unknown clip',
       });
       return;
@@ -101,7 +99,7 @@
       },
       err: (e) => {
         console.error(e);
-        toaster.toast({ level: 'error', title: 'Rename failed!' });
+        toaster.error('Rename failed!', {});
       },
     });
   }
@@ -109,9 +107,7 @@
   async function deleteClip() {
     if (!actionClip) {
       // ? This should be almost impossible
-      toaster.toast({
-        level: 'warning',
-        title: 'Unable to delete clip',
+      toaster.warn('Unable to delete clip', {
         body: 'Tried to delete an unknown clip',
       });
       return;
@@ -128,7 +124,7 @@
 
     result.match({
       ok: () => {
-        toaster.toast({ level: 'success', title: 'Clip deleted!' });
+        toaster.success('Clip deleted!', {});
         const target = clips.findIndex((c) => c.id === toDel);
         if (target !== -1) {
           clips.splice(target, 1);
@@ -136,7 +132,7 @@
       },
       err: (e) => {
         console.error(e);
-        toaster.toast({ level: 'error', title: 'Deletion failed!' });
+        toaster.error('Deletion failed!', {});
       },
     });
   }

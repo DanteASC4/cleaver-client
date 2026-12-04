@@ -23,26 +23,20 @@
       availableUpdate = await check();
 
       if (!availableUpdate) {
-        toaster.toast({
-          title: 'You’re up to date',
+        toaster.success('You’re up to date', {
           body: 'No newer version was found.',
-          level: 'success',
         });
         return;
       }
 
-      toaster.toast({
-        title: `Version ${availableUpdate.version} is available`,
+      toaster.info(`Version ${availableUpdate.version} is available`, {
         body: 'Select Install to download and apply it.',
-        level: 'info',
         lifetime: 5000,
       });
     } catch (error) {
       console.error('Could not check for updates:', error);
-      toaster.toast({
-        title: 'Could not check for updates',
+      toaster.warn('Could not check for updates', {
         body: 'The release feed could not be reached. For alpha builds, run the latest setup file shared with you.',
-        level: 'warning',
         lifetime: 6000,
       });
     } finally {
@@ -72,10 +66,8 @@
           console.error('Could not restart the recording core:', restartError);
         });
       }
-      toaster.toast({
-        title: 'Could not install update',
+      toaster.error('Could not install update', {
         body: error instanceof Error ? error.message : String(error),
-        level: 'error',
         lifetime: 6000,
       });
     } finally {

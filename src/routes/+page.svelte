@@ -17,10 +17,7 @@
 
   const appState = initResult.match({
     ok: (value) => {
-      toaster.toast({
-        title: 'App initialized!',
-        level: 'success',
-      });
+      toaster.success('App initialized!', {});
       return value;
     },
     err: (error) => {

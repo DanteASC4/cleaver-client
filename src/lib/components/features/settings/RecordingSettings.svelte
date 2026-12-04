@@ -49,25 +49,24 @@
 
       if (result.isErr()) {
         const localSaveFailed = result.error._tag === 'SettingsSaveError';
-        toaster.toast({
-          title: localSaveFailed
+        toaster.error(
+          localSaveFailed
             ? 'Settings applied but could not be saved locally'
             : 'Failed to apply recording settings',
-          body: result.error.message,
-          level: 'error',
-        });
+          {
+            body: result.error.message,
+          },
+        );
         console.error(result.error);
         return;
       }
 
       recordDur = recordingSettings.record_duration;
       clipDur = recordingSettings.clip_duration;
-      toaster.toast({
-        title: 'Recording settings applied',
+      toaster.success('Recording settings applied', {
         body: restartsRecording
           ? 'Settings are saved. If a recording was active, it was restarted with them.'
           : 'Settings are saved. Any active recording keeps running.',
-        level: 'success',
       });
     } finally {
       applying = false;

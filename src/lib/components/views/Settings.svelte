@@ -3,6 +3,7 @@
   import AppSettings from '#c/features/settings/AppSettings.svelte';
   import RecordingSettings from '#c/features/settings/RecordingSettings.svelte';
   import Theming from './sub/Theming.svelte';
+  import DevPanel from '../features/DevPanel.svelte';
 
   let settingsView = $state('theme');
 </script>
@@ -14,7 +15,7 @@
       { value: 'recording', label: 'Recording Settings' },
       { value: 'app', label: 'App Settings' },
       { value: 'theme', label: 'App Theme' },
-      // { value: 'dev', label: 'Dev' },
+      { value: 'dev', label: 'Dev' },
     ]}
     rootClass="w-full flex items-center settings-header py-6"
     listClass="*:h-12 m6x11-md relative isolate inline-flex justify-evenly gap-0.5 flex-row w-full"
@@ -25,8 +26,8 @@
     <AppSettings />
   {:else if settingsView === 'theme'}
     <Theming />
-    <!-- {:else if settingsView === 'dev'} -->
-    <!--   <DevPanel /> -->
+  {:else if settingsView === 'dev'}
+    <DevPanel />
   {/if}
 </section>
 

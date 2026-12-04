@@ -307,28 +307,16 @@ async function handleHotkeyPress({
       console.log('shortcut', shortcut, 'should', action);
       if (action === 'clip') {
         if (!Appstate.isLive) {
-          toaster.toast({
-            level: 'warning',
-            title: 'No recording to clip from!',
-          });
+          toaster.warn('No recording to clip from!', {});
           return;
         }
 
-        toaster.toast({
-          level: 'info',
-          title: 'Clipping...',
-        });
+        toaster.info('Clipping...', {});
         const clipRes = (await areq(clipReq)).unwrapOr(null);
         if (clipRes) {
-          toaster.toast({
-            level: 'success',
-            title: 'Clip success!',
-          });
+          toaster.success('Clip success!', {});
         } else {
-          toaster.toast({
-            level: 'error',
-            title: 'Clip failed!',
-          });
+          toaster.error('Clip failed!', {});
         }
 
         console.log(clipRes);

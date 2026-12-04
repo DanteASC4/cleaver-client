@@ -67,35 +67,24 @@
       );
 
       if (!res.bound) {
-        toaster.toast({
-          title: 'Failed to create shortcut!',
-          level: 'error',
-        });
+        toaster.error('Failed to create shortcut!', {});
         console.error(res.message);
         return;
       }
 
       const saved = await Appstate.saveCurrentSettings();
       if (saved) {
-        toaster.toast({
-          title: 'Keybinding set',
+        toaster.success('Keybinding set', {
           body: 'Keybinding updated & saved!',
-          level: 'success',
         });
       }
     },
     onCancel: () => {
-      toaster.toast({
-        title: 'Keybinding update cancelled.',
-        level: 'info',
-      });
+      toaster.info('Keybinding update cancelled.', {});
       hideDisplay();
     },
     onClear: () => {
-      toaster.toast({
-        title: 'Cleared in-progress keybinding so far',
-        level: 'info',
-      });
+      toaster.info('Cleared in-progress keybinding so far', {});
       hideDisplay();
     },
   });
@@ -111,10 +100,8 @@
     const res = await Appstate.registerHotkey(defaultKeybind, action);
 
     if (!res.bound) {
-      toaster.toast({
-        title: 'Failed reset Keybinding!',
+      toaster.error('Failed reset Keybinding!', {
         body: `Unable to revert action ${action} to default shortcut`,
-        level: 'error',
       });
       console.error(res.message);
       return;
@@ -122,10 +109,8 @@
 
     const saved = await Appstate.saveCurrentSettings();
     if (saved) {
-      toaster.toast({
-        title: 'Keybinding reset',
+      toaster.success('Keybinding reset', {
         body: 'Keybinding reverted back to default & saved!',
-        level: 'success',
       });
     }
   }

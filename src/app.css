@@ -145,6 +145,7 @@ body {
   min-width: 100%;
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary) transparent;
+  overflow: hidden;
 }
 
 .m6x11 {
@@ -228,9 +229,9 @@ body {
   filter: url(#pixelate);
 }
 
-.pixelatelessfilter {
-  filter: url(#pixelate-less);
-}
+/* .pixelatelessfilter { */
+/*   filter: url(#pixelate-less); */
+/* } */
 
 .pixelatefilter,
 .pixelatelessfilter {

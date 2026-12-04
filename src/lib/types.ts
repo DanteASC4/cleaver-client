@@ -79,21 +79,41 @@ export const AllMessageLevels = v.picklist([
 
 type ToastInternals = {
   id: string;
+  title: string;
   remover: number;
   started: number;
 };
 export type ToastSlice = {
   level?: MessageLevels;
-  title: string;
   lifetime?: number;
   body?: string;
   actions?: Snippet;
 };
 
+export type ToastPromiseSlice = {
+  loading?: string;
+  success?: string;
+  error?: string;
+};
+
+export type ToasterState = {
+  // slices: (ToastSlice & ToastInternals)[];
+  slices: Map<string, ToastSlice & ToastInternals>;
+  init(lifetime: number): { id: string; now: number; remover: number };
+  toast(title: string, parts: ToastSlice): void;
+  info(title: string, parts: ToastSlice): void;
+  warn(title: string, parts: ToastSlice): void;
+  error(title: string, parts: ToastSlice): void;
+  success(title: string, parts: ToastSlice): void;
+  promise<T>(fn: Promise<T>, parts: ToastPromiseSlice): Promise<void>;
+};
+
+/*
 export type ToasterState = {
   slices: (ToastSlice & ToastInternals)[];
   toast({ level, title, lifetime, body, actions }: ToastSlice): void;
 };
+*/
 
 export type AppInitState = {
   ready: boolean;
