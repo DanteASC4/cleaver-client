@@ -8,8 +8,9 @@
     "npm:@sveltejs/kit@3": "3.0.1_@sveltejs+vite-plugin-svelte@7.3.0_svelte@5.57.2_typescript@6.0.3_vite@8.3.0",
     "npm:@sveltejs/vite-plugin-svelte@^7.3.0": "7.3.0_svelte@5.57.2_vite@8.3.0",
     "npm:@tailwindcss/vite@^4.3.3": "4.3.3_vite@8.3.0",
-    "npm:@tauri-apps/api@^2.11.1": "2.12.0",
+    "npm:@tauri-apps/api@^2.11.1": "2.13.0",
     "npm:@tauri-apps/cli@2.12": "2.12.4",
+    "npm:@tauri-apps/plugin-fs@^2.8.0": "2.8.0",
     "npm:@tauri-apps/plugin-global-shortcut@2.4": "2.4.0",
     "npm:@tauri-apps/plugin-http@~2.6.1": "2.6.1",
     "npm:@tauri-apps/plugin-opener@^2.5.5": "2.5.5",
@@ -593,8 +594,8 @@
         "vite"
       ]
     },
-    "@tauri-apps/api@2.12.0": {
-      "integrity": "sha512-fUSxFX8VABYe9W9K5ROdEaKVkNUFRcMSRofjruvaxztXA+I0XnQHcYHF8m/a6iExRUxsUf0HsFWhPBuH9IgzJw=="
+    "@tauri-apps/api@2.13.0": {
+      "integrity": "sha512-O0uLpOZcFxbHMtkSv8sE6WNTuoUu4pOHtKQn0R6GPAFNJaOgaFa+LrR3emw1jRWA9ebVC8PZUS3Q2p881yFNrA=="
     },
     "@tauri-apps/cli-darwin-arm64@2.12.4": {
       "integrity": "sha512-OxqKSckIkoJ6vX2AjifIJpTasFC0Hbdoo7gEiCmAjauABO3U8m2MRsLWe+QTiBwDx1mIrvgA+rvI7tvDnbnHVg==",
@@ -667,6 +668,12 @@
         "@tauri-apps/cli-win32-x64-msvc"
       ],
       "bin": true
+    },
+    "@tauri-apps/plugin-fs@2.8.0": {
+      "integrity": "sha512-CapOJxFvXx9hguQ0dOERgoHlpy6RwmEqafXZHWULWCkxYWSLmJOjLt5WZtyirbpMQVDWhYdHQUH4jSUoJ3oOow==",
+      "dependencies": [
+        "@tauri-apps/api"
+      ]
     },
     "@tauri-apps/plugin-global-shortcut@2.4.0": {
       "integrity": "sha512-XBA4PcRjRdJBp/jwFxc5YZ/yKhZuslpOG/pGaNfhnRDVGMQfoXEKMv/6A6vjzfKLUxr8ml3ay8o2W8Rk6mHICA==",
@@ -2416,15 +2423,6 @@
         "picomatch"
       ]
     },
-    "tinyjoin@0.6.0_drizzle-orm@0.45.4": {
-      "integrity": "sha512-lq35SfUXxqA5PIF8RUKSGaXNcT1N9dBYnv0eDpcEC3acyd7UQBI+JGPqzLGiLQ8B6ONpNH4K3NftH7G0+msGhA==",
-      "dependencies": [
-        "drizzle-orm"
-      ],
-      "optionalPeers": [
-        "drizzle-orm"
-      ]
-    },
     "totalist@3.0.1": {
       "integrity": "sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ=="
     },
@@ -2534,6 +2532,7 @@
         "npm:@tailwindcss/vite@^4.3.3",
         "npm:@tauri-apps/api@^2.11.1",
         "npm:@tauri-apps/cli@2.12",
+        "npm:@tauri-apps/plugin-fs@^2.8.0",
         "npm:@tauri-apps/plugin-global-shortcut@2.4",
         "npm:@tauri-apps/plugin-http@~2.6.1",
         "npm:@tauri-apps/plugin-opener@^2.5.5",

@@ -11,6 +11,7 @@
     type ValidAction,
     type ValidShortcut,
   } from '#lib/types.ts';
+  import ClipSfxChooser from './ClipSfxChooser.svelte';
 
   let defaultBindings = getFallback(ActionsWithGlobalShortcutsSchema);
 
@@ -22,8 +23,15 @@
   );
 </script>
 
-<SettingsWrapper class="gap-y-2 py-4">
+<SettingsWrapper id="appsettings" class="gap-y-2 py-4">
   <UpdateSettings />
+  <br />
+  <SettingsRow
+    sName="Clip Sfx"
+    sDesc="Choose a built-in sound, upload your own audio, or set the clip sound to none."
+  >
+    <ClipSfxChooser />
+  </SettingsRow>
   <br />
   {#each bindings as [action, shortcut], i (i)}
     <SettingsRow sDesc="Global Shortcut or Hotkey for clipping">

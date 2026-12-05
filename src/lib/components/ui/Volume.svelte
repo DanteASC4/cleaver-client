@@ -4,9 +4,10 @@
 
   type VolumeProps = {
     vol: number;
+    vname?: string;
   };
 
-  let { vol = $bindable(0) }: VolumeProps = $props();
+  let { vol = $bindable(0), vname = 'volume' }: VolumeProps = $props();
   let lastUnmutedVolume = vol > 0 ? vol : 1;
 
   let which = $derived.by(() => {
@@ -38,7 +39,7 @@
       const nextVolume = vals[0];
       if (nextVolume > 0) {
         lastUnmutedVolume = nextVolume;
-        if (window) window.localStorage.setItem('volume', `${nextVolume}`);
+        if (window) window.localStorage.setItem(vname, `${nextVolume}`);
       } else if (vol > 0) {
         lastUnmutedVolume = vol;
       }

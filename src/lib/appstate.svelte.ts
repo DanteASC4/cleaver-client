@@ -16,6 +16,7 @@ import {
   validate,
   ValidShortcutSchema,
   type AppState,
+  type ClipSfx,
   type InitError,
   type LocalSettings,
   type RecordingSettingsPayload,
@@ -54,6 +55,8 @@ const fallbackSettings = () =>
     appSettings: {
       shortcutsActions: getFallback(GlobalShortcutsWithActionsSchema),
       actionsShortcuts: getFallback(ActionsWithGlobalShortcutsSchema),
+      clipSfx: 'bonk',
+      customClipSfxPath: null,
     },
   }) satisfies LocalSettings;
 
@@ -164,6 +167,22 @@ export const Appstate = $state<AppState<InitError>>({
     this.settings.appSettings.actionsShortcuts[action] = shortcut;
     delete this.settings.appSettings.shortcutsActions[old];
     this.settings.appSettings.shortcutsActions[shortcut] = action;
+  },
+  async setClipSfx(clipSfx: ClipSfx, customClipSfxPath: string | null) {
+    const nextSettings = {
+      ...$state.snapshot(this.settings),
+      appSettings: {
+        ...$state.snapshot(this.settings.appSettings),
+        clipSfx,
+        customClipSfxPath,
+      },
+    };
+    const saved = await saveLocalSettings(nextSettings);
+    if (saved.isErr()) return Result.err(saved.error);
+
+    this.settings.appSettings.clipSfx = clipSfx;
+    this.settings.appSettings.customClipSfxPath = customClipSfxPath;
+    return Result.ok();
   },
   async registerHotkey(shortcut: string, action: string) {
     const checkConflict = createConflictCheckSchema(

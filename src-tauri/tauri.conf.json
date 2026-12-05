@@ -16,12 +16,14 @@
         "title": "Cleaver",
         "minWidth": 875,
         "minHeight": 750,
-        "contentProtected": true
+        "contentProtected": true,
+        "dragDropEnabled": false
       }
     ],
     "security": {
       "csp": {
-        "img-src": "'self' asset: http://asset.localhost https://asset.localhost blob: data:"
+        "img-src": "'self' asset: http://asset.localhost https://asset.localhost blob: data:",
+        "media-src": "'self' asset: http://asset.localhost https://asset.localhost blob:"
       },
       "assetProtocol": {
         "enable": true,

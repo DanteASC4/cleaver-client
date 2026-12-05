@@ -5,7 +5,7 @@
   import Theming from './sub/Theming.svelte';
   import DevPanel from '../features/DevPanel.svelte';
 
-  let settingsView = $state('theme');
+  let settingsView = $state('app');
 </script>
 
 <section class="size-full grid grid-cols-1 grid-rows-[80px_1fr]">
@@ -17,7 +17,7 @@
       { value: 'theme', label: 'App Theme' },
       { value: 'dev', label: 'Dev' },
     ]}
-    rootClass="w-full flex items-center settings-header py-6"
+    rootClass="w-full flex items-center settings-header py-6 z-[101] bg-stone-900"
     listClass="*:h-12 m6x11-md relative isolate inline-flex justify-evenly gap-0.5 flex-row w-full"
   />
   {#if settingsView === 'recording'}

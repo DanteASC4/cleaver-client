@@ -149,6 +149,10 @@ export type AppState<TError = unknown> = {
     action: ValidAction,
     old: ValidShortcut,
   ) => void;
+  setClipSfx: (
+    clipSfx: ClipSfx,
+    customClipSfxPath: string | null,
+  ) => Promise<ResultType<void, SettingsSaveError>>;
   saveCurrentSettings: () => Promise<boolean>;
 };
 
@@ -290,9 +294,31 @@ export const GlobalShortcutsWithActionsSchema = v.fallback(
 //   health: v.fallback(ValidShortcutSchema, 'F4'),
 // });
 
+export const ClipSfxChoices = [
+  'bonk',
+  'fahhh',
+  'fart-reverb',
+  'pluh',
+  'huh',
+  'vine-boom',
+  'bruh',
+  'correct',
+  'cha-ching',
+  'cam-flash',
+] as const;
+export const ClipSfxChoicesSchema = v.fallback(
+  v.union(
+    [v.picklist(ClipSfxChoices), v.literal('custom'), v.literal('none')],
+    'Unknown Clip SFX',
+  ),
+  'bonk',
+);
+
 export const AppSettingsSchema = v.object({
   shortcutsActions: GlobalShortcutsWithActionsSchema,
   actionsShortcuts: ActionsWithGlobalShortcutsSchema,
+  clipSfx: ClipSfxChoicesSchema,
+  customClipSfxPath: v.fallback(v.nullable(v.string()), null),
 });
 
 // export const AppSettingsSchema = v.object({
@@ -328,8 +354,8 @@ export type GlobalShortcutsWithActions = v.InferInput<
 >;
 
 export type MessageLevels = v.InferOutput<typeof AllMessageLevels>;
-
 export type LocalSettings = v.InferOutput<typeof LocalSettingsSchema>;
+export type ClipSfx = v.InferOutput<typeof ClipSfxChoicesSchema>;
 
 // * Payloads & Recording related
 export type StatusPayload = v.InferOutput<typeof StatusSchema>;
@@ -401,6 +427,7 @@ export function createConflictCheckSchema(
 export const isValidShortcut = createGuard(ValidShortcutSchema);
 export const isPastClips = createGuard(PastClipsSchema);
 export const isShortcutAction = createGuard(ShortcutActionsSchema);
+export const isValidClipSfx = createGuard(ClipSfxChoicesSchema);
 
 // export const isShortcutAction = (s: string) => v.is(ShortcutActionsSchema, s);
 // export const isPastClips = (a: unknown) => v.is(PastClipsSchema, a);

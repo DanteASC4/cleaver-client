@@ -229,12 +229,13 @@ body {
   filter: url(#pixelate);
 }
 
-/* .pixelatelessfilter { */
-/*   filter: url(#pixelate-less); */
-/* } */
+.ico-pxl {
+  filter: url(#ico-pxl);
+}
 
 .pixelatefilter,
-.pixelatelessfilter {
+.pixelatelessfilter,
+.ico-pxl {
   & > svg,
   img {
     image-rendering: crisp-edges;

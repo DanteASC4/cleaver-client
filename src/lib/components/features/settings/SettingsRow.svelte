@@ -17,7 +17,7 @@
     <Tooltip.Trigger>
       {#if typeof sName === 'string'}
         <h3
-          class="bt-md underline cursor-help underline-offset-2 decoration-primary"
+          class="bt-md flex-none underline cursor-help underline-offset-2 decoration-primary"
         >
           {sName}
         </h3>

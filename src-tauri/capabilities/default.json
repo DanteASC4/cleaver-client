@@ -22,6 +22,25 @@
     "global-shortcut:allow-unregister",
     "updater:default",
     "process:allow-restart",
-    "process:default"
+    "process:default",
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": [
+        {
+          "path": "$APPLOCALDATA"
+        },
+        {
+          "path": "$APPLOCALDATA/clip-sfx"
+        }
+      ]
+    },
+    {
+      "identifier": "fs:allow-write-file",
+      "allow": [
+        {
+          "path": "$APPLOCALDATA/clip-sfx/custom.*"
+        }
+      ]
+    }
   ]
 }
