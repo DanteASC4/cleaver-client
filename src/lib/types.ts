@@ -249,7 +249,7 @@ export const RecordingSettingsSchema = v.object({
 //   ...StandardModifiers,
 // ]);
 
-export const ShortcutActions = ['clip', 'mark', 'health'] as const;
+export const ShortcutActions = ['clip', 'recording', 'mark'] as const;
 export const ShortcutActionsSchema = v.picklist(
   ShortcutActions,
   'Unknown Action',
@@ -274,8 +274,8 @@ export const ActionsWithGlobalShortcutsSchema = v.fallback(
   ActionWithShortcutSchema,
   {
     clip: 'F2',
-    mark: 'F3',
-    health: 'F4',
+    recording: 'F3',
+    mark: 'F4',
   },
 );
 
@@ -283,16 +283,10 @@ export const GlobalShortcutsWithActionsSchema = v.fallback(
   ShortcutWithActionSchema,
   {
     F2: 'clip',
-    F3: 'mark',
-    F4: 'health',
+    F3: 'recording',
+    F4: 'mark',
   },
 );
-
-// export const ActionsWithGlobalShortcutsSchema = v.object({
-//   clip: v.fallback(ValidShortcutSchema, 'F2'),
-//   mark: v.fallback(ValidShortcutSchema, 'F3'),
-//   health: v.fallback(ValidShortcutSchema, 'F4'),
-// });
 
 export const ClipSfxChoices = [
   'bonk',

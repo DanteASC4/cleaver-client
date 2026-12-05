@@ -14,6 +14,11 @@
   import ClipSfxChooser from './ClipSfxChooser.svelte';
 
   let defaultBindings = getFallback(ActionsWithGlobalShortcutsSchema);
+  const shortcutDescriptions: Record<ValidAction, string> = {
+    clip: 'Save a clip from the current recording.',
+    recording: 'Toggle the background recording on or off.',
+    mark: 'Mark a moment in the current recording.',
+  };
 
   let bindings = $derived(
     listify(Appstate.settings.appSettings.actionsShortcuts, (k, v) => [
@@ -34,7 +39,7 @@
   </SettingsRow>
   <br />
   {#each bindings as [action, shortcut], i (i)}
-    <SettingsRow sDesc="Global Shortcut or Hotkey for clipping">
+    <SettingsRow sDesc={shortcutDescriptions[action]}>
       {#snippet sName()}
         <h3
           class="bt-md underline cursor-help underline-offset-2 decoration-primary"

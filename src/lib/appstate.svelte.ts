@@ -35,6 +35,8 @@ import {
   clipReq,
   playbackStatusReq,
   putSettingsReq,
+  startRecordingReq,
+  stopRecordingReq,
   type CoreRecordingSettingsPayload,
 } from '#r/reqs.ts';
 import { areq } from '#r/client.ts';
@@ -362,6 +364,16 @@ async function handleHotkeyPress({
         }
 
         console.log(clipRes);
+      } else if (action === 'recording') {
+        if (Appstate.isLive) {
+          console.log('Stopping rec...');
+          const result = (await areq(stopRecordingReq)).unwrap();
+          console.log(result);
+        } else {
+          console.log('Starting rec...');
+          const result = (await areq(startRecordingReq)).unwrap();
+          console.log(result);
+        }
       }
     } else {
       console.log('unknown shortcut action - ', action);
