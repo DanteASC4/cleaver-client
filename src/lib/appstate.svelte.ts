@@ -28,6 +28,7 @@ import {
   unregister,
   isRegistered,
 } from '@tauri-apps/plugin-global-shortcut';
+import { convertFileSrc } from '@tauri-apps/api/core';
 import { get, set } from 'idb-keyval';
 import { getFallbacks, safeParse, flatten, getFallback } from 'valibot';
 import {
@@ -298,6 +299,27 @@ async function checkStatus() {
   return (await areq(playbackStatusReq)).unwrapOr(null);
 }
 
+function playClipSfx() {
+  const { clipSfx, customClipSfxPath } = Appstate.settings.appSettings;
+  if (clipSfx === 'none') return;
+
+  const source =
+    clipSfx === 'custom'
+      ? customClipSfxPath
+        ? convertFileSrc(customClipSfxPath)
+        : null
+      : `/clip-sfx/${clipSfx}.mp3`;
+  if (!source) return;
+
+  const savedVolume = window.localStorage.getItem('clip-sfx-volume');
+  const volume = savedVolume === null ? 0 : Number.parseFloat(savedVolume);
+  const sound = new Audio(source);
+  sound.volume = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 0;
+  void sound.play().catch((error: unknown) => {
+    console.error('Failed to play clip SFX', error);
+  });
+}
+
 // const capitalizeFirstLetter = s => /^[A-Z]
 
 async function handleHotkeyPress({
@@ -330,6 +352,7 @@ async function handleHotkeyPress({
           return;
         }
 
+        playClipSfx();
         toaster.info('Clipping...', {});
         const clipRes = (await areq(clipReq)).unwrapOr(null);
         if (clipRes) {
