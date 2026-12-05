@@ -1,6 +1,7 @@
 <script lang="ts">
   import Button from '#lib/components/ui/Button.svelte';
-  import Nav from '#lib/components/ui/Nav.svelte';
+  import TabNavigation from '#c/ui/TabNavigation.svelte';
+  import Live from '#c/Live.svelte';
   import Player from '#c/views/Player.svelte';
   import Clips from '#c/views/Clips.svelte';
   import { Appstate } from '#lib/appstate.svelte.ts';
@@ -81,7 +82,7 @@
       type: 'tooltip',
       title: 'Clips',
       description: 'Any clips you create will be viewable here in this tab. ',
-      target: () => document.querySelector<HTMLButtonElement>('#clips'),
+      target: () => document.querySelector<HTMLElement>('#clips'),
       actions: [
         { label: 'Back', action: 'prev' },
         { label: 'Next', action: 'next' },
@@ -93,7 +94,7 @@
       title: 'Settings',
       description:
         'Here you can change various settings for the both the app & recording. Note that some settings will restart the recording.\n Hotkeys for clipping, clip duration, recording quality, etc...',
-      target: () => document.querySelector<HTMLButtonElement>('#settings'),
+      target: () => document.querySelector<HTMLElement>('#settings'),
       actions: [
         { label: 'Back', action: 'prev' },
         { label: 'Next', action: 'next' },
@@ -111,10 +112,24 @@
   const tour = useTour({ steps, spotlightRadius: 0 });
 </script>
 
+{#snippet timelineLabel()}
+  Recordings <Live />
+{/snippet}
+
 <main
   class="size-full h-dvh grid grid-cols-1 grid-rows-[75px_1fr_55px] justify-center pt-4 relative"
 >
-  <Nav bind:view />
+  <TabNavigation
+    bind:value={view}
+    tabs={[
+      { value: 'recordings', label: timelineLabel },
+      { value: 'clips', label: 'Clips' },
+      { value: 'settings', label: 'Settings' },
+    ]}
+    rootClass="w-full nav-border flex items-center py-6 bg-stone-900"
+    listClass="[&>:not([data-state=checked])]:hover:drop-shadow-lg [&>:not([data-state=checked])]:hover:drop-shadow-primary transition-drop-shadow duration-500 ease-in-out relative isolate flex justify-evenly gap-0.5 flex-row w-full"
+    triggerClass="h-18 m6x11-lg relative"
+  />
   <div class="flex flex-col gap-4 mt-4 overflow-auto">
     {#if ready}
       {#if view === 'recordings'}

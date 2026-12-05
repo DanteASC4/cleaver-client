@@ -18,7 +18,8 @@
       { value: 'dev', label: 'Dev' },
     ]}
     rootClass="w-full flex items-center settings-header py-6 z-[101] bg-stone-900"
-    listClass="*:h-12 m6x11-md relative isolate inline-flex justify-evenly gap-0.5 flex-row w-full"
+    listClass="m6x11-md relative isolate flex justify-evenly gap-0.5 flex-row w-full"
+    triggerClass="h-12"
   />
   {#if settingsView === 'recording'}
     <RecordingSettings />
