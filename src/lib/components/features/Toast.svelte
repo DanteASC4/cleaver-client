@@ -1,7 +1,6 @@
 <script lang="ts">
   import { toaster } from '#lib/toaster.svelte.ts';
   import type { MessageLevels } from '#lib/types.ts';
-  import { disintegrate } from '#u/disintegrate.ts';
   import {
     Check,
     Info,
@@ -11,7 +10,6 @@
   } from '@lucide/svelte';
   import { flip } from 'svelte/animate';
   import type { ClassValue } from 'tailwind-variants';
-  import PixelateFilter from '../ui/PixelateFilter.svelte';
   import { somersault } from '#lib/utils/somersault.ts';
 
   const borderc = (l: MessageLevels): ClassValue => {
@@ -39,8 +37,9 @@
     ? 'z-100'
     : ''}"
 >
-  {#each toaster.slices.entries() as [_id, slice], i (i)}
+  {#each toaster.slices.entries() as [id, slice], i (i)}
     <div
+      {id}
       class={[
         'turbfilter size-full flex flex-col justify-center items-center border-4 bg-neutral-700',
         borderc(slice.level ?? 'neutral'),

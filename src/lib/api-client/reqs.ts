@@ -7,6 +7,7 @@ import {
   type RunInfoPayload,
 } from '#lib/types.ts';
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const allowedCommands = [
   'core_health',
   'core_status',

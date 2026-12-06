@@ -106,6 +106,7 @@ async function applyRecordingSettingsToCore(
 
 export const Appstate = $state<AppState<InitError>>({
   isLive: false,
+  clipsRevision: 0,
   themeSheet: new CSSStyleSheet(),
   settings: fallbackSettings(),
   liveInterval: 0,
@@ -358,6 +359,7 @@ async function handleHotkeyPress({
         toaster.info('Clipping...', {});
         const clipRes = (await areq(clipReq)).unwrapOr(null);
         if (clipRes) {
+          Appstate.clipsRevision += 1;
           toaster.success('Clip success!', {});
         } else {
           toaster.error('Clip failed!', {});

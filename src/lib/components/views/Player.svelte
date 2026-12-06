@@ -22,8 +22,8 @@
   import type { Attachment } from 'svelte/attachments';
   import { clamp, retry } from 'radashi';
   import { onMount } from 'svelte';
-  import { DEMO_PLAYER } from '$app/env/public';
   import TriangleDown from '../ui/TriangleDown.svelte';
+  // import { DEMO_PLAYER } from '$app/env/public';
 
   const MANIFEST_URL = 'cleaver://core/manifest.mpd';
   const LIVE_DELAY_FRAGMENT_COUNT = 3;
@@ -31,8 +31,8 @@
   const TICK_MAJOR_STEPS = [5, 10, 30, 60, 120, 300, 600, 1800, 3600];
   const TICK_MAX_MAJOR_TICKS = 10;
   const TICK_MINOR_PER_MAJOR = 5;
-  const PLAYER_DEMO_WINDOW_SECONDS = 1800;
-  const PLAYER_DEMO_START_SECONDS = 300;
+  // const PLAYER_DEMO_WINDOW_SECONDS = 1800;
+  // const PLAYER_DEMO_START_SECONDS = 300;
 
   type SliderPreview = {
     date: Date;

@@ -10,12 +10,12 @@
       console.error('Could not get root element for theme updating!');
       return;
     }
-    let styleTag: HTMLStyleElement;
+    // let styleTag: HTMLStyleElement;
     const checkStyleTag = root.querySelector(`#customBorders`);
     if (!checkStyleTag) {
       const madeStyleTag = document.createElement('style');
       madeStyleTag.id = 'customBorders';
-      styleTag = madeStyleTag;
+      // styleTag = madeStyleTag;
     }
 
     const readComputed = (vname: string) =>

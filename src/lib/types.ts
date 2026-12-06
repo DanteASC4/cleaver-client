@@ -121,6 +121,7 @@ export type AppInitState = {
 
 export type AppState<TError = unknown> = {
   isLive: boolean;
+  clipsRevision: number;
   themeSheet: CSSStyleSheet;
   liveInterval: number;
   settings: LocalSettings;
@@ -378,6 +379,7 @@ export type QualityOptions = v.InferOutput<typeof QualityOptionsSchema>;
 
 // * Guard Factory
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function createGuard<TSchema extends v.BaseSchema<any, any, any>>(
   schema: TSchema,
 ) {

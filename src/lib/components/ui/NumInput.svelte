@@ -22,6 +22,7 @@
     label,
     quickChoices,
     customUpdateV,
+    // eslint-disable-next-line no-useless-assignment
     v = $bindable(),
   }: NumInputProps = $props();
 

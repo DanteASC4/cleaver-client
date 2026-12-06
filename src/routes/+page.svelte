@@ -28,7 +28,7 @@
   });
 
   const ready = appState.ready;
-  let view = $state('settings');
+  let view = $state('clips');
 
   async function handleStopReq() {
     console.log('Stopping rec...');
@@ -135,7 +135,9 @@
       {#if view === 'recordings'}
         <Player />
       {:else if view === 'clips'}
-        <Clips />
+        {#key Appstate.clipsRevision}
+          <Clips />
+        {/key}
       {:else if view === 'settings'}
         <Settings />
       {/if}

@@ -15,7 +15,7 @@
       { value: 'recording', label: 'Recording Settings' },
       { value: 'app', label: 'App Settings' },
       { value: 'theme', label: 'App Theme' },
-      { value: 'dev', label: 'Dev' },
+      // { value: 'dev', label: 'Dev' },
     ]}
     rootClass="w-full flex items-center settings-header py-6 z-[101] bg-stone-900"
     listClass="m6x11-md relative isolate flex justify-evenly gap-0.5 flex-row w-full"

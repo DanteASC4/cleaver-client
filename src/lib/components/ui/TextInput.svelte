@@ -3,7 +3,12 @@
     HTMLInputTypeAttribute,
     HTMLInputAttributes,
   } from 'svelte/elements';
-  import { tv, type ClassValue, type VariantProps } from 'tailwind-variants';
+  import {
+    cn,
+    tv,
+    type ClassValue,
+    type VariantProps,
+  } from 'tailwind-variants';
 
   const tInput = tv({
     base: 'py-2 h-fit cursor-pointer w-full outline outline-neutral-fg',
@@ -53,4 +58,10 @@
   const tInputStyles = $derived(tInput({ color, isize }));
 </script>
 
-<input bind:value {type} {placeholder} class={tInputStyles} {...props} />
+<input
+  bind:value
+  {type}
+  {placeholder}
+  class={cn(tInputStyles, className)}
+  {...props}
+/>

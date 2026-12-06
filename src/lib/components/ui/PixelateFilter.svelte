@@ -72,7 +72,7 @@
         <feMorphology
           operator="dilate"
           radius={size / 2}
-          result={'FALLBACKX'}
+          result="FALLBACKX"
         />
         <feConvolveMatrix
           kernelMatrix="1 1 1
@@ -104,7 +104,7 @@
         <feMorphology
           operator="dilate"
           radius={size / 2}
-          result={'FALLBACKY'}
+          result="FALLBACKY"
         />
         <feMerge>
           <feMergeNode in="FALLBACKX" />
